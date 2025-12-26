@@ -4,8 +4,8 @@ import java.io.IOException;
 import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
-import moodel.Student;
-import moodel.StudentDao;
+import model.Student;
+import model.StudentDao;
 
 @WebServlet("/VerifyOTP")
 public class VerifyOTP extends HttpServlet {

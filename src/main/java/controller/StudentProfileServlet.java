@@ -6,8 +6,8 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import moodel.Student;
-import moodel.StudentDao;
+import model.Student;
+import model.StudentDao;
 
 import java.io.IOException;
 

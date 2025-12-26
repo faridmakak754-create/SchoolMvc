@@ -1,13 +1,14 @@
-package moodel;
+package model;
 
 public class Student {
-	int student_id;
-	String student_name;
-	String student_email;
-	String student_phone;
-	String student_standard;
-	String student_address;
-	String student_password;
+	private int student_id;
+	private String student_name;
+	private String student_email;
+	private String student_phone;
+	private String student_standard;
+	private String student_address;
+	private String student_password;
+	private String status;
 	public int getStudent_id() {
 		return student_id;
 	}
@@ -50,5 +51,12 @@ public class Student {
 	public void setStudent_password(String student_password) {
 		this.student_password = student_password;
 	}
+	public String getStatus() {
+		return status;
+	}
+	public void setStatus(String status) {
+		this.status = status;
+	}
+	
 	
 }

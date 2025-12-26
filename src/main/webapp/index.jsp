@@ -1,7 +1,14 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="model.NoticeDao, model.Notice, java.util.List" %>
+<%
+    // Fetch all active notices, newest first
+    NoticeDao dao = new NoticeDao();
+    List<Notice> noticeList = dao.getAllActiveNoticesDesc(); 
+%>
+
 
 <%@ include file="header.jsp" %>
+<link rel="stylesheet" href="css/style.css">
   <!-- scroll text  -->
   <div class="container">
     <div class="alert alert-primary marquee-box" style="margin-bottom:5px">
@@ -11,7 +18,7 @@
       </span>
     </div>
   </div>
-
+  
   <!-- Slide Image -->
   <div id="carouselExampleDark" class="carousel carousel-dark slide">
     <div class="carousel-indicators">
@@ -175,67 +182,97 @@
 
 
 
-
-    <div class="container my-5">
+ <div class="container my-5">
+  <!-- Row with Notice + Download -->
   <div class="row g-4">
 
-    <!-- ✅ NOTICE SECTION -->
+    <!-- ===== NOTICE SECTION ===== -->
     <div class="col-md-6">
       <div class="card shadow">
         <div class="card-header bg-primary text-white text-center">
           <h5 class="mb-0">Latest Notices</h5>
         </div>
         <div class="card-body">
-          
-          
-          <marquee direction="up" height="200px" scrollamount="2" onmouseover="this.stop()" onmouseout="this.start()">
+          <marquee direction="up" height="200px" scrollamount="2"
+                   onmouseover="this.stop()" onmouseout="this.start()">
             <ul class="list-unstyled mb-0">
-              <li class="mb-2">🔔  School will remain closed on Sunday.</li>
-              <li class="mb-2">🔔  Unit Test starts from 15th December.</li>
-              <li class="mb-2">🔔  Annual Sports Day on 20th December.</li>
-              <li class="mb-2">🔔  Parent-Teacher Meeting on Friday.</li>
+              <% if (noticeList != null && !noticeList.isEmpty()) {
+                   int i = 0;
+                   for (Notice n : noticeList) { i++; %>
+              <li class="mb-2">
+                <a href="#" class="text-decoration-none"
+                   data-bs-toggle="modal"
+                   data-bs-target="#noticeModal<%= n.getNotice_id() %>">
+                  🔔 <%= n.getNotice_title() %>
+                  <% if (i == 1) { %>
+                    <span class="badge bg-danger ms-2">NEW</span>
+                  <% } %><br>
+                  <small class="text-muted">📅 <%= n.getNotice_date() %></small>
+                </a>
+              </li>
+              <% } } else { %>
+              <li class="text-muted">No notices available</li>
+              <% } %>
             </ul>
           </marquee>
-
         </div>
       </div>
     </div>
+    
+    <%-- ========================== MODALS ========================== --%>
+<%
+if (noticeList != null) {
+    for (Notice n : noticeList) {
+%>
+<div class="modal fade" id="noticeModal<%= n.getNotice_id() %>" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title"><%= n.getNotice_title() %></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted">📅 <%= n.getNotice_date() %></p>
+        <p><%= n.getNotice_content() %></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<% } } %>
 
-    <!--  DOWNLOAD SECTION -->
+    <!-- ===== DOWNLOAD SECTION ===== -->
     <div class="col-md-6">
       <div class="card shadow">
         <div class="card-header bg-success text-white text-center">
           <h5 class="mb-0">Downloads</h5>
         </div>
         <div class="card-body">
-
           <ul class="list-group">
             <li class="list-group-item d-flex justify-content-between align-items-center">
               Admission Form
               <a href="#" class="btn btn-sm btn-primary">Download</a>
             </li>
-
             <li class="list-group-item d-flex justify-content-between align-items-center">
               Holiday Homework
               <a href="#" class="btn btn-sm btn-primary">Download</a>
             </li>
-
             <li class="list-group-item d-flex justify-content-between align-items-center">
               Exam Time Table
               <a href="#" class="btn btn-sm btn-primary">Download</a>
             </li>
-
             <li class="list-group-item d-flex justify-content-between align-items-center">
               School Prospectus
               <a href="#" class="btn btn-sm btn-primary">Download</a>
             </li>
           </ul>
-
         </div>
       </div>
     </div>
 
-  </div>
-</div>
+  </div> <!-- end row -->
+</div> <!-- end container -->
 
 <%@ include file="footer.jsp" %>

@@ -7,8 +7,9 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import moodel.Student;
-import moodel.StudentDao;
+import model.Student;
+import model.StudentDao;
+
 import java.io.IOException;
 
 @WebServlet("/StudentLogin")
@@ -32,7 +33,7 @@ public class StudentLogin extends HttpServlet {
 			response.sendRedirect("student_dashboard.jsp");
 		}
 		else {
-			request.setAttribute("error","Invalid Email or Password");
+			request.setAttribute("error","Invalid Email or Password / (Blocked by Admin)");
 			  RequestDispatcher rd = request.getRequestDispatcher("student_login.jsp");
 		        rd.forward(request, response);
 				

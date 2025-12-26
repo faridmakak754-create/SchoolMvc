@@ -7,7 +7,7 @@
 
       <!-- ✅ About School -->
       <div class="col-md-4 mb-4">
-        <h4 class="footer-title">FD Khan English School</h4>
+        <h4 class="footer-title">Farid English School</h4>
         <p>
           We provide quality education with discipline, innovation and modern learning methods to shape a bright future for students.
         </p>
